@@ -1,9 +1,5 @@
 import java.util.*;
 
-/**
- * 
- * Attraction
- */
 public abstract class Attraction {
     private final String attractionId;
     private final String attractionName;
