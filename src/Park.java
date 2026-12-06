@@ -1,9 +1,6 @@
 import java.io.*;
 import java.util.*;
-/**
- *
- * Park
- */
+
 public class Park {
     private final Map<String, Attraction> attractionHashMap;
     private int parkWideGlobalServedTotal;
