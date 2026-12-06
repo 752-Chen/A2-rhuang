@@ -1,7 +1,3 @@
-/**
- * 
- * Show
- */
 public class Show extends Attraction{
     public Show(String attractionId, String attractionName, int maxPerCycle, int minAge, int minHeightCm) {
         super(attractionId, attractionName, maxPerCycle, minAge, minHeightCm);

@@ -1,6 +1,3 @@
-/**
- * 
- */
 public class Ride extends Attraction implements Inspectable{
     private boolean isInspectingNow;
     private String inspectionResultText;
