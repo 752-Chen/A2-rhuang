@@ -152,15 +152,6 @@ public class Park {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
             pw.println("PARK_BACKUP_FILE_V1");
             for (Attraction attr : attractionHashMap.values()) {
-
-                // Save visitors still waiting in this attraction's queue
-                for (Visitor v : attr.getWaitingQueue()) {
-                    pw.printf("Q,%d,%s,%d,%d,%s%n", v.getVisitorId(), v.getName(), v.getAge(), v.getHeightCm(), v.getHomeTown());
-                }
-                // Save visitors already served by this attraction
-                for (Visitor v : attr.getServedHistory()) {
-                    pw.printf("H,%d,%s,%d,%d,%s%n", v.getVisitorId(), v.getName(), v.getAge(), v.getHeightCm(), v.getHomeTown());
-                }
                 // Operator is stored as id|name|age|role, or the literal "null"
                 Staff op = attr.getAssignedOperator();
                 String opText = (op == null) ? "null" : op.getStaffId() + "|" + op.getName() + "|" + op.getAge() + "|" + op.getRole();
@@ -174,6 +165,14 @@ public class Park {
                         opText,
                         attr.getTotalCycleRanCount()
                     );
+                // Save visitors still waiting in this attraction's queue
+                for (Visitor v : attr.getWaitingQueue()) {
+                    pw.printf("Q,%d,%s,%d,%d,%s%n", v.getVisitorId(), v.getName(), v.getAge(), v.getHeightCm(), v.getHomeTown());
+                }
+                // Save visitors already served by this attraction
+                for (Visitor v : attr.getServedHistory()) {
+                    pw.printf("H,%d,%s,%d,%d,%s%n", v.getVisitorId(), v.getName(), v.getAge(), v.getHeightCm(), v.getHomeTown());
+                }
                 pw.println("END_ATTR");
             }
             System.out.println("[PARK-SAVE-OK] Park state saved into file: " + filePath);
