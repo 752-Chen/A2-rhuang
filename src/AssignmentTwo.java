@@ -46,7 +46,7 @@ public class AssignmentTwo{
         visitorListPart1.forEach(System.out::println);
 
         // PART 2 Attraction family & Inspectable
-        System.out.println("\n######## PART 2 DEMO: Attraction abstract class, Inspectable interface ########");
+        System.out.println("\nPART 2 DEMO: Attraction abstract class, Inspectable interface");
         Ride rollerCoasterRide = new Ride("R001", "BigRollerCoaster", 3, 10, 110);
         Show musicalShow = new Show("S001", "Evening‑Musical‑Show", 4, 5, 80);
         Toilet publicRestRoom = new Toilet("T001");
